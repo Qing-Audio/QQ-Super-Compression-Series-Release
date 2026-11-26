@@ -4,35 +4,27 @@
 
 ### 超级压缩 / QQ Super Compression
 
-超级压缩是 Qing Audio 为人声、乐器、总线和母带设计的全频动态处理插件。一句主唱里，重音可能太冲，轻声的尾字又容易被伴奏盖住。在 **Compressor** 中，可以用下压收住重音，用上压托起指定电平区间里的尾字。打开 **Dual**，就能为这两件事分别设阈值、力度和算法。处理鼓组或母带时，**Clipper** 可用强下压塑造尖峰，**Limiter** 则多一道最终的输出上限，可按采样峰值或真峰值控制输出。
+超级压缩是一款干净、透明的无染色压缩器，适合分轨、总线（Bus）和母带。它的压缩核心采用 **0 Attack、0 Release**。
 
-**Classic 和 Super 的差别在电平变化时最容易听出来。** Classic 采用固定的分贝比例。下压设为 4:1 时，稳定信号超过阈值 12 dB，压后只高出 3 dB。Super 使用 Qing Audio 的非线性曲线，Ratio 调整力度，实际压缩比例随信号电平变化。要比较两种性格，可以用 A/B 保存两个设置，再用 **Match** 按干、湿信号的响度差设置 Makeup，听人声的起伏和咬字。
+打开瞬态模式（面板上的 **TRANSPARENT** 按钮），音头更突出，动态更强。关闭后声音更凝聚，适合做 **Glue**。除了常规压缩，还可以切换到 **Clipper（削峰）** 或 **Limiter（限幅）** 模式。
 
-调音头时，先选 **Lookahead**，再转 **Window**。前者决定预读时间，后者决定实际取多长的声音来检测。保持 Lookahead 固定，就能在同一宿主延迟下试听不同 Window 对鼓点和尾音的影响。Display 会按当前设置重新绘制保留的曲线。若快速增益变化让混响尾音或重度削峰的段落出现噼啪声，可少量加入 **Smooth**。在立体声 Compressor 里，**L/R Link** 和 **M/S Link** 还能分别调整左右、中侧的联动程度。
+QQ Super Compression is a clean, transparent compressor for individual tracks, buses and mastering. Its compression core uses **zero attack and zero release** and adds no coloration.
 
-QQ Super Compression is a full-band dynamics plug-in for vocals, instruments, buses and mastering. A singer can hit one word too hard and lose the end of the same phrase under the accompaniment. In **Compressor**, downward compression can catch the accent while upward compression lifts quieter syllables within a chosen level range. **Dual** gives each direction its own threshold, ratio and curve. On drums or a master bus, **Clipper** shapes peaks with strong downward compression. **Limiter** adds a final output ceiling with sample-peak or true-peak control.
+Turn **TRANSPARENT** on for more pronounced transients and stronger dynamics. Turn it off for a more cohesive sound and bus **glue**. The plug-in also offers **Clipper** and **Limiter** modes.
 
-**Classic** uses a fixed ratio in decibels. At 4:1, a steady signal 12 dB above threshold ends up 3 dB above it. **Super** uses Qing Audio’s nonlinear curve. Ratio sets its strength, and the effective ratio varies with signal level. Save two settings in A/B and use **Match** to set Makeup from the dry and wet loudness measurements before comparing the shape of the phrase.
+![超级压缩的 Compressor 模式 / QQ Super Compression in Compressor mode](https://raw.githubusercontent.com/Qing-Audio/QQ-Super-Compression-Series-Release/main/images/super-compression/overview.png)
 
-**Lookahead** sets how far ahead the plug-in can read. **Window** sets how much of that audio the detector uses. Hold Lookahead steady and vary Window to hear what happens to a drum hit or a reverb tail at the same host latency. The Display redraws its retained history with the current settings. If rapid gain changes introduce crackles in long tails or heavily clipped passages, try a small amount of **Smooth**. In stereo Compressor mode, **L/R Link** and **M/S Link** independently adjust how closely the left/right and mid/side components track one another.
-
-![超级压缩 Compressor 界面，阈值为 −28 dB，灰色为输入，橙色为输出 / Super Compression in Compressor mode, showing input in grey and output in orange at a −28 dB threshold](https://raw.githubusercontent.com/Qing-Audio/QQ-Super-Compression-Series-Release/main/images/super-compression/overview.png)
-
-*超级压缩 1.5.0 界面，取自 1.5.3 中文手册。灰线越过阈值的几个重音，在橙色输出曲线上更平稳。 / The 1.5.0 interface as shown in the 1.5.3 manual. The grey input peaks that cross the threshold appear flatter on the orange output curve.*
+*超级压缩 1.5.0 界面，取自 1.5.3 使用手册。 / The 1.5.0 interface shown in the 1.5.3 user manual.*
 
 ### 超级分段压缩 / QQ Super Multiband Compression
 
-**超级分段压缩是超级压缩的分段版本。** 它把原版 Compressor 的 Classic、Super 和上下压曲线用在最多五个频段上。原版让整条轨道随一组动态设置起伏，分段版先分频，每段独立检测、调整增益，再合成输出。比如底鼓让混音低频忽大忽小，可以只处理低频，留住同一拍里人声和镲片的力度。每段都有自己的阈值、Ratio、Makeup、Mix、Window、Smooth 和侧链 EQ，所有频段共用 Lookahead。分频可选 Normal 或 Linear Phase，并可调节斜率。
+**超级分段压缩是超级压缩的分段版本。** 需要按频率分别控制动态时，在宿主中加载这款独立插件。它最多支持五个频段，每段可以独立设置压缩。
 
-从 **Vocal Preset** 开始处理人声时，三段已划好频率范围，并已选好推荐的 Transparent。低频段可用来稳住鼻音，中间段默认关闭，需要时再打开。高频段用 Classic 可收齿音，换成 Super 则可调整吐字的清晰度。另有 **Master Bus** 和 **多段 Clipper** 两个出厂预设。多段 Clipper 适合总线和母带削峰，可作为 Kraftur 或其他 Clipper 的替代选择。各段下压可达 1000:1，可以让低频鼓点和高频瞬态接受不同力度的处理。
+**QQ Super Multiband Compression is the multiband version of QQ Super Compression.** Load it as a separate plug-in to control dynamics in up to five frequency bands, each with its own compression settings.
 
-**QQ Super Multiband Compression is the multiband version of QQ Super Compression.** It takes the original Compressor’s Classic and Super curves, including upward and downward processing, and applies them across up to five bands. Each band detects its own level and applies its own gain before the bands are summed. If a kick makes the bottom of a mix surge, you can control the low band while keeping the vocal and cymbals on that beat intact. Each band has its own threshold, Ratio, Makeup, Mix, Window, Smooth and sidechain EQ. Lookahead is shared. Choose Normal or Linear Phase crossovers and set their slope.
+![超级分段压缩的三段设置 / QQ Super Multiband Compression with three active bands](https://raw.githubusercontent.com/Qing-Audio/QQ-Super-Compression-Series-Release/main/images/v1.5.0/overview-dark.png)
 
-**Vocal Preset** gives you three bands already set up for a vocal, with the recommended Transparent mode selected. Use the low band to steady nasal resonance. The middle band starts off and can be enabled as needed. Try Classic in the high band for sibilance, or Super to shape vocal clarity. The other factory presets are **Master Bus** and **Multiband Clipper**. The latter is a bus and mastering alternative to Kraftur or other clippers. Each band supports downward ratios up to 1000:1, so low drum hits and high-frequency transients can take different amounts of peak shaping.
-
-![超级分段压缩三段示例，上图显示分频，下图显示所选频段的动态 / Multiband Compression with three bands and the selected band's dynamics below](https://raw.githubusercontent.com/Qing-Audio/QQ-Super-Compression-Series-Release/main/images/v1.5.0/overview-dark.png)
-
-*超级分段压缩 1.5.0 界面。上图分界为 350 Hz 和 2.5 kHz，下图显示第 1 段的上压、下压阈值。 / The 1.5.0 interface, with crossovers at 350 Hz and 2.5 kHz and the selected low band’s upward and downward thresholds below.*
+*超级分段压缩 1.5.0 界面，图中启用了三个频段。 / The 1.5.0 multiband interface with three active bands.*
 
 ## 2. 许可证 / License
 
