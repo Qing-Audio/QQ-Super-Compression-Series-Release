@@ -6,9 +6,17 @@
 
 超级压缩是一款干净、透明的无染色压缩器，适合分轨、总线（Bus）和母带。它的压缩核心采用 **0 Attack、0 Release**。
 
+**为什么 0 Attack、0 Release 也能保持正弦波形？** 在 Compressor 模式下，Lookahead（前瞻）让主信号稍后输出，Window（检测窗口）决定压缩器向待输出采样的前后各看多远。压缩器根据窗口里的峰值、阈值和压缩比，用选定的 Classic 或 Super 曲线算出增益。关闭 Smooth 时，这个增益直接作用在对应的采样上，无需再经过 Attack 或 Release 的渐变。
+
+以等幅的 100 Hz 正弦为例。它每 10 ms 完成一个周期，正峰和负峰的绝对值相同，每隔 5 ms 就能检测到一个同样大的峰。Lookahead 和 Window 都设为 25.3 ms 时，即使波形正在过零，窗口里仍能看到这个峰值。于是整个周期都乘上同一个增益。用 Classic、4:1、阈值 −18 dBFS 实测，峰值为 −6 dBFS 的正弦输出为 −15 dBFS，正负半波都按同一比例缩小，形状仍是正弦。保持 Lookahead 不变，只把 Window 缩到 0 ms，检测就会跟随每个采样的绝对值。此时增益在每个半周期内起伏，输出就出现了谐波。
+
 打开瞬态模式（面板上的 **TRANSPARENT** 按钮），音头更突出，动态更强。关闭后声音更凝聚，适合做 **Glue**。除了常规压缩，还可以切换到 **Clipper（削峰）** 或 **Limiter（限幅）** 模式。
 
-QQ Super Compression is a clean, transparent compressor for individual tracks, buses and mastering. Its compression core uses **zero attack and zero release** and adds no coloration.
+QQ Super Compression is a clean, transparent compressor for individual tracks, buses and mastering. Its compression core uses **zero attack and zero release**.
+
+**How can a compressor with zero attack and zero release preserve a sine wave?** In Compressor mode, Lookahead delays the audio so the detector can see peaks on either side of the sample about to be played. Window sets how far it looks. The selected Classic or Super curve uses the detected peak level, threshold and ratio to calculate the gain. With Smooth off, that gain applies directly to the corresponding sample, with no additional attack or release ramp.
+
+Take a steady 100 Hz sine. One cycle lasts 10 ms. The positive and negative peaks have the same magnitude, so a peak of that size occurs every 5 ms. With Lookahead and Window both at 25.3 ms, the detector still sees a full peak when the wave crosses zero. The whole cycle gets the same gain. In a test with Classic at 4:1 and a −18 dBFS threshold, a sine peaking at −6 dBFS came out at −15 dBFS. Both halves scaled equally and kept their shape. Keeping Lookahead fixed and turning only Window down to 0 ms made the detector follow each sample’s magnitude. Gain then varied within each half-cycle, producing harmonics.
 
 Turn **TRANSPARENT** on for more pronounced transients and stronger dynamics. Turn it off for a more cohesive sound and bus **glue**. The plug-in also offers **Clipper** and **Limiter** modes.
 
