@@ -10,6 +10,12 @@
 
 以等幅的 100 Hz 正弦为例。它每 10 ms 完成一个周期，正峰和负峰的绝对值相同，每隔 5 ms 就能检测到一个同样大的峰。Lookahead 和 Window 都设为 25.3 ms 时，即使波形正在过零，窗口里仍能看到这个峰值。于是整个周期都乘上同一个增益。用 Classic、4:1、阈值 −18 dBFS 实测，峰值为 −6 dBFS 的正弦输出为 −15 dBFS，正负半波都按同一比例缩小，形状仍是正弦。保持 Lookahead 不变，只把 Window 缩到 0 ms，检测就会跟随每个采样的绝对值。此时增益在每个半周期内起伏，输出就出现了谐波。
 
+<a name="sine-window-test"></a>
+
+![超级压缩 1.5.3 的 100 Hz 正弦实测，左为 Window 25.3 ms，右为 0 ms / Measured 100 Hz sine output with Window at 25.3 ms (left) and 0 ms (right)](https://raw.githubusercontent.com/Qing-Audio/QQ-Super-Compression-Series-Release/main/images/super-compression/sine-window-100hz-1.5.3.png)
+
+*实线是插件输出，空心点是原始正弦等比降低 9 dB 后的参考。左图两者重合，右图的输出在波峰两侧变宽。 / Solid lines show the plug-in output. Open circles show the input sine scaled down by 9 dB. The two overlap on the left. On the right, the output broadens around each peak.*
+
 打开瞬态模式（面板上的 **TRANSPARENT** 按钮），音头更突出，动态更强。关闭后声音更凝聚，适合做 **Glue**。除了常规压缩，还可以切换到 **Clipper（削峰）** 或 **Limiter（限幅）** 模式。
 
 QQ Super Compression is a clean, transparent compressor for individual tracks, buses and mastering. Its compression core uses **zero attack and zero release**.
