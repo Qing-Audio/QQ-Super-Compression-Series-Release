@@ -2,96 +2,103 @@
 
 ## 1. 产品介绍 / About the plug-ins
 
+这套音频插件用于分轨、总线和母带。**超级压缩**控制整轨的动态，**超级分段压缩**可以只收住某个频段的峰值，保留其他频段的起伏。
+
+Use **Super Compression** on a whole track, bus or master. **Super Multiband Compression** can catch peaks in one frequency range while leaving the others free to move.
+
 ### 超级压缩 / QQ Super Compression
 
-超级压缩是一款干净、透明的无染色压缩器，适合分轨、总线（Bus）和母带。它的压缩核心采用 **0 Attack、0 Release**。
+超级压缩是一款干净、透明的全频压缩器。它的压缩核心采用 **0 Attack、0 Release**。打开 **TRANSPARENT**，起音和瞬态更突出。关闭它，声音更凝聚，适合在混音总线上获得 Glue 感。
 
-**为什么 0 Attack、0 Release 也能保持正弦波形？** 在 Compressor 模式下，Lookahead（前瞻）让主信号稍后输出，Window（检测窗口）决定压缩器向待输出采样的前后各看多远。压缩器根据窗口里的峰值、阈值和压缩比，用选定的 Classic 或 Super 曲线算出增益。关闭 Smooth 时，这个增益直接作用在对应的采样上，无需再经过 Attack 或 Release 的渐变。
+This clean, transparent full-band compressor uses **zero attack and zero release**. Turn **TRANSPARENT** on for more pronounced transients. Turn it off for a more cohesive sound and mix bus glue.
 
-以等幅的 100 Hz 正弦为例。它每 10 ms 完成一个周期，正峰和负峰的绝对值相同，每隔 5 ms 就能检测到一个同样大的峰。Lookahead 和 Window 都设为 25.3 ms 时，即使波形正在过零，窗口里仍能看到这个峰值。于是整个周期都乘上同一个增益。用 Classic、4:1、阈值 −18 dBFS 实测，峰值为 −6 dBFS 的正弦输出为 −15 dBFS，正负半波都按同一比例缩小，形状仍是正弦。保持 Lookahead 不变，只把 Window 缩到 0 ms，检测就会跟随每个采样的绝对值。此时增益在每个半周期内起伏，输出就出现了谐波。
+![超级压缩的输入、阈值和输出曲线 / Input, threshold and output in QQ Super Compression](https://raw.githubusercontent.com/Qing-Audio/QQ-Super-Compression-Series-Release/main/images/super-compression/overview.png)
 
-<a name="sine-window-test"></a>
+*单段界面（1.5.0）的灰线是输入，橙线是输出，虚线是 −28 dB 阈值。输入峰值高低不同，压缩后几个峰值更接近。 / In 1.5.0, the orange output peaks are more even than the grey input peaks. The dashed line marks −28 dB.*
 
-![超级压缩 1.5.3 的 100 Hz 正弦实测，左为 Window 25.3 ms，右为 0 ms / Measured 100 Hz sine output with Window at 25.3 ms (left) and 0 ms (right)](https://raw.githubusercontent.com/Qing-Audio/QQ-Super-Compression-Series-Release/main/images/super-compression/sine-window-100hz-1.5.3.png)
+**Compressor** 可以下压较响的部分，也可以在指定电平范围内上压较轻的部分。选 **Dual**，上下压能分别设阈值、压缩比和曲线。**Classic** 按固定的分贝比例压缩，**Super** 的比例随电平变化。需要集中处理峰值时，可切换到 **Clipper** 削峰，或使用带 Ceiling 和真峰值保护的 **Limiter** 限幅。
 
-*实线是插件输出，空心点是原始正弦等比降低 9 dB 后的参考。左图两者重合，右图的输出在波峰两侧变宽。 / Solid lines show the plug-in output. Open circles show the input sine scaled down by 9 dB. The two overlap on the left. On the right, the output broadens around each peak.*
+**Compressor** can reduce louder sounds or bring up quieter details within a selected level range. **Dual** gives each direction its own threshold, ratio and curve. **Classic** uses a fixed ratio in dB. With **Super**, the effective ratio varies with level. **Clipper** trims peaks. **Limiter** adds a ceiling and true-peak protection.
 
-打开瞬态模式（面板上的 **TRANSPARENT** 按钮），音头更突出，动态更强。关闭后声音更凝聚，适合做 **Glue**。除了常规压缩，还可以切换到 **Clipper（削峰）** 或 **Limiter（限幅）** 模式。
+#### 为什么 0 Attack、0 Release 仍能保持正弦波形？ / How can a sine wave retain its shape?
 
-QQ Super Compression is a clean, transparent compressor for individual tracks, buses and mastering. Its compression core uses **zero attack and zero release**.
+**Lookahead** 让音频稍后输出，**Window** 决定检测器向当前采样的前后各看多远。以稳定的 100 Hz 正弦波为例，每隔 5 ms 就有一个同样大小的正峰或负峰。Window 设为 25.3 ms 时，即使采样刚好过零，窗口里仍有完整峰值。这样整个周期都按相同比例缩小。Smooth 为 0% 时，增益直接作用到对应采样。
 
-**How can a compressor with zero attack and zero release preserve a sine wave?** In Compressor mode, Lookahead delays the audio so the detector can see peaks on either side of the sample about to be played. Window sets how far it looks. The selected Classic or Super curve uses the detected peak level, threshold and ratio to calculate the gain. With Smooth off, that gain applies directly to the corresponding sample, with no additional attack or release ramp.
+**Lookahead** delays playback so the detector can examine both sides of each sample. **Window** sets how far it looks. A steady 100 Hz sine reaches the same absolute peak every 5 ms. A 25.3 ms window sees a peak even at a zero crossing, so the whole cycle gets the same gain. With Smooth at 0%, that gain applies directly to each sample.
 
-Take a steady 100 Hz sine. One cycle lasts 10 ms. The positive and negative peaks have the same magnitude, so a peak of that size occurs every 5 ms. With Lookahead and Window both at 25.3 ms, the detector still sees a full peak when the wave crosses zero. The whole cycle gets the same gain. In a test with Classic at 4:1 and a −18 dBFS threshold, a sine peaking at −6 dBFS came out at −15 dBFS. Both halves scaled equally and kept their shape. Keeping Lookahead fixed and turning only Window down to 0 ms made the detector follow each sample’s magnitude. Gain then varied within each half-cycle, producing harmonics.
+![100 Hz 正弦波实测，比较 25.3 ms 和 0 ms 检测窗口 / Measured 100 Hz sine at two Window settings](https://raw.githubusercontent.com/Qing-Audio/QQ-Super-Compression-Series-Release/main/images/super-compression/sine-window-100hz-1.5.3.png)
 
-Turn **TRANSPARENT** on for more pronounced transients and stronger dynamics. Turn it off for a more cohesive sound and bus **glue**. The plug-in also offers **Clipper** and **Limiter** modes.
-
-在 **SC** 面板中，选择 INT 使用当前轨道，选择 EXT 接收宿主侧链。打开 **ChainScope Multi**，可以同时勾选插件护士的 A Send、B Return 和 C Mixboard，分别调节音量，也可以混入宿主侧链。只用插件护士时，宿主的侧链输入可以保持关闭。
-
-In the **SC** panel, choose INT for the current track or EXT for the DAW sidechain. Open **ChainScope Multi** to combine A Send, B Return and C Mixboard signals, set their levels individually and optionally include the host sidechain. With ChainScope alone, the DAW sidechain can stay off.
-
-![超级压缩的 Compressor 模式 / QQ Super Compression in Compressor mode](https://raw.githubusercontent.com/Qing-Audio/QQ-Super-Compression-Series-Release/main/images/super-compression/overview.png)
-
-*超级压缩 1.5.0 界面，取自 1.5.3 使用手册。 / The 1.5.0 interface shown in the 1.5.3 user manual.*
+*实测使用 Classic 4:1、阈值 −18 dBFS，输入峰值 −6 dBFS。左图输出与等比衰减 9 dB 的参考重合。右图只把 Window 缩到 0 ms，增益开始在半个周期内变化，波峰变宽。 / With Classic at 4:1, a −18 dBFS threshold and a −6 dBFS input peak, the output on the left matches the reference scaled down by 9 dB. On the right, changing only Window to 0 ms makes gain vary within each half-cycle, broadening the peaks.*
 
 ### 超级分段压缩 / QQ Super Multiband Compression
 
-**超级分段压缩是超级压缩的分段版本。** 需要按频率分别控制动态时，在宿主中加载这款独立插件。它最多支持五个频段，每段可以独立设置压缩。
+超级分段压缩是超级压缩的分段版本，在宿主中作为独立插件加载。它最多可以划分**五个频段**。你可以只选一段处理，也可以让低、中、高频以不同的力度压缩。每段都能独立选择 Classic 或 Super、上压或下压、Single 或 Dual，并单独调整 Smooth、Mix 和输出电平。
 
-**QQ Super Multiband Compression is the multiband version of QQ Super Compression.** Load it as a separate plug-in to control dynamics in up to five frequency bands, each with its own compression settings.
+This separate plug-in applies the same curves to **up to five frequency bands**. Set the curve, direction, Single or Dual mode, Smooth, Mix and output independently for each band.
 
-每段都可以单独选择触发信号。**INNER** 使用当前轨道，单击 **EX** 可勾选宿主侧链和插件护士发送源。再单击 **THIS BAND / FULL BAND**，选择只检测本段频率或检测整个来源。两种范围都可以用侧链 EQ 和 LISTEN。改变检测范围时，实际处理的仍是选中的频段。
+![超级分段压缩的三段分频与当前频段动态 / Three bands and the selected band’s dynamics](https://raw.githubusercontent.com/Qing-Audio/QQ-Super-Compression-Series-Release/main/images/v1.5.0/overview-dark.png)
 
-Each band has its own trigger. **INNER** uses the current track. Click **EX** to choose DAW and ChainScope signals. Click **THIS BAND / FULL BAND** to detect just the frequencies in the band or the entire source. Sidechain EQ and LISTEN work in either range. Processing stays within the selected band.
+*分段界面（1.5.0）的分频点是 350 Hz 和 2.5 kHz。上方显示三段的变化，下方显示选中低频段的上压和下压阈值。 / Version 1.5.0 shows three bands split at 350 Hz and 2.5 kHz above the two low-band thresholds.*
 
-![超级分段压缩的三段设置 / QQ Super Multiband Compression with three active bands](https://raw.githubusercontent.com/Qing-Audio/QQ-Super-Compression-Series-Release/main/images/v1.5.0/overview-dark.png)
+**分频与削峰。** 可选 Normal 或 Linear Phase 分频，用 Slope 调整分频斜率。每段的下压比最高可到 1000:1。内置 Master Bus、Vocal Preset 和多段 Clipper 三套预设，可直接调出总线、人声或分段削峰的起始设置。
 
-*超级分段压缩 1.5.0 界面，图中启用了三个频段。 / The 1.5.0 multiband interface with three active bands.*
+**Crossovers and peak control.** Choose Normal or Linear Phase and set the crossover slope. Downward compression reaches 1000:1 per band. Start with Master Bus, Vocal Preset or Multiband Clipper.
+
+**侧链。** 两款都能让当前轨道、宿主侧链或 QQ ChainScope（插件护士）的多路信号触发压缩。各路发送量可单独调整。分段版点击 **INNER** 使用本轨，点击 **EX** 勾选外部来源。用 **THIS BAND / FULL BAND** 切换检测范围，两种范围都可以调侧链 EQ 和试听。无论哪种信号触发，实际处理的都是选中的频段。
+
+**Sidechains.** Both plug-ins accept the current track, a DAW sidechain or a mix of QQ ChainScope sends with individual levels. In Multiband, **INNER** selects the current track and **EX** opens the external source list. **THIS BAND / FULL BAND** chooses what the detector hears. Sidechain EQ and Listen work in either range. Processing stays in the selected band.
 
 ## 2. 许可证 / License
 
-这两个版本均为 Qing Audio 专有闭源软件。超级压缩提供编译好的插件和手册供下载、安装，商业使用须另获 Qing Audio 授权。超级分段压缩的复制、修改、分发、再许可或销售须由版权所有者另行授权。第三方组件及先前按其他条款分发的历史副本继续适用其原有许可。
+两款插件均为 Qing Audio 专有闭源软件。超级压缩提供编译好的插件和手册供下载、安装，商业使用须另获 Qing Audio 授权。超级分段压缩的复制、修改、分发、再许可或销售须由版权所有者另行授权。第三方组件及先前按其他条款分发的历史副本继续适用其原有许可。
 
-Both versions are proprietary Qing Audio software. The compiled Super Compression plug-in and its manuals are available to download and install. Commercial use requires separate authorization from Qing Audio. Copying, modifying, redistributing, sublicensing or selling Super Multiband Compression requires separate permission from the copyright holder. Third-party components and copies distributed under earlier terms retain their respective licenses. [两款产品的许可原文 / Full license notices](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/blob/main/LICENSES.md)
+Both plug-ins are proprietary Qing Audio software. The compiled Super Compression plug-in and its manuals are available to download and install. Commercial use requires separate authorization from Qing Audio. Copying, modifying, redistributing, sublicensing or selling Super Multiband Compression requires separate permission from the copyright holder. Third-party components and copies distributed under earlier terms retain their respective licenses. [两款产品的许可原文 / Full license notices](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/blob/main/LICENSES.md)
 
 ## 3. 最新版本下载与说明书 / Latest downloads and manuals
 
-**超级压缩 1.5.9 · 超级分段压缩 1.5.9**　2026-12-13（北京时间 / UTC+8） · [本版发布页 / Release](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/tag/v1.5.9)
+**1.5.9 · 2026-12-13** · [正式发布页 / Release](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/tag/v1.5.9)
 
-| 选择 / Choose | 下载文件 / Download |
+按系统下载一个安装包。安装时可勾选一款或两款插件。 / Download one installer for your system and select either or both plug-ins.
+
+| 平台或产品 / Platform or plug-in | 下载 / Downloads |
 | --- | --- |
-| Windows x64 · VST3 | [Windows 安装程序 / Windows installer (.exe)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-Series-1.5.9-Windows-x64-Setup.exe) |
-| macOS 11+ · Apple silicon & Intel · AU + VST3 | [Mac 通用安装包 / Universal Mac installer (.pkg)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-Series-1.5.9-macOS-Universal-Setup.pkg) |
-| 超级压缩 1.5.9 / Super Compression | [中文使用手册 (PDF)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-1.5.9-Chinese-User-Manual.pdf) · [English User Manual (PDF)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-1.5.9-English-User-Manual.pdf) |
-| 超级压缩 1.5.9 / Super Compression | [中文安装说明 (TXT)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-1.5.9-Chinese-Installation-Guide.txt) · [English Installation Guide (TXT)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-1.5.9-English-Installation-Guide.txt) |
-| 超级分段压缩 1.5.9 / Super Multiband Compression | [中文使用手册 (PDF)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Multiband-Compression-1.5.9-Chinese-User-Manual.pdf) · [English User Manual (PDF)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Multiband-Compression-1.5.9-English-User-Manual.pdf) |
-| 超级分段压缩 1.5.9 / Super Multiband Compression | [中文安装说明 (TXT)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Multiband-Compression-1.5.9-Chinese-Installation-Guide.txt) · [English Installation Guide (TXT)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Multiband-Compression-1.5.9-English-Installation-Guide.txt) |
+| Windows x64 · VST3 | [Windows 安装程序 / Installer (.exe)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-Series-1.5.9-Windows-x64-Setup.exe) |
+| macOS 11+ · Apple silicon & Intel · AU + VST3 | [Mac 通用安装包 / Universal installer (.pkg)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-Series-1.5.9-macOS-Universal-Setup.pkg) |
+| 超级压缩 / Super Compression | [中文手册](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-1.5.9-Chinese-User-Manual.pdf) · [English manual](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-1.5.9-English-User-Manual.pdf) · [中文安装说明](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-1.5.9-Chinese-Installation-Guide.txt) · [English installation guide](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-1.5.9-English-Installation-Guide.txt) |
+| 超级分段压缩 / Super Multiband Compression | [中文手册](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Multiband-Compression-1.5.9-Chinese-User-Manual.pdf) · [English manual](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Multiband-Compression-1.5.9-English-User-Manual.pdf) · [中文安装说明](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Multiband-Compression-1.5.9-Chinese-Installation-Guide.txt) · [English installation guide](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Multiband-Compression-1.5.9-English-Installation-Guide.txt) |
 
-两款插件均为闭源软件。使用插件护士多路侧链时，建议将 QQ ChainScope 更新到 1.8.39 或更高版本。安装前请保存工程并退出音频宿主。在 Windows 的组件选择页或 Mac 的“自定义安装”中勾选一款或两款插件。安装器会更新所选产品在标准位置的旧版，保留工程与用户预设。遇到系统提示请参阅上表安装说明。GitHub 列出的 *Source code* ZIP / TAR.GZ 是公开下载仓库的页面文件。安装插件请选择上表的 EXE 或 PKG。
+保存工程并退出宿主。安装程序会更新所选插件，保留工程和用户预设。多路侧链建议配合 QQ ChainScope 1.8.39 或以上版本。Windows 已做加载和侧链测试，Apple 芯片上已验证 VST3 构建和 AU 加载。Intel 版已交叉编译并核对架构与签名，尚未在 Intel 宿主实测。Mac 安装包未经 Apple 公证。
 
-Both plug-ins are closed source. For multi-source sidechains, use QQ ChainScope 1.8.39 or later. Save your session and close your audio host. Choose either or both plug-ins on the Windows component screen or under **Customize** on Mac. The installer upgrades the selected products in their standard locations and preserves sessions and user presets. See the installation guide if macOS shows a security prompt. GitHub’s *Source code* ZIP and TAR.GZ contain the files for this download site. Use the EXE or PKG above to install the plug-ins.
-
-**1.5.9 验证情况**　Windows 版已完成本机加载和侧链测试。Apple 芯片上已验证两款 VST3 的构建和两款 AU 的加载。Intel 版已交叉编译并核对架构和签名，尚未在 Intel 宿主中运行。两平台均已检查单选和双选安装。Mac 安装包未经 Apple 公证。
-
-**1.5.9 verification**　Both Windows plug-ins passed local loading and sidechain tests. On Apple silicon, both VST3 builds passed their checks and both Audio Units passed auval. Intel binaries were cross-compiled and checked for architecture and code signatures. They have yet to be run in an Intel host. The installers were checked with either or both products selected. The Mac installer is not notarized by Apple.
+Save your session and quit the host. Setup updates the selected plug-ins and preserves sessions and presets. For multiple sends, use QQ ChainScope 1.8.39 or later. Windows loading and sidechain tests passed. VST3 builds and AU loading were verified on Apple silicon. Intel builds passed architecture and signature checks but have yet to run in an Intel host. The Mac installer is not notarized.
 
 ## 4. 逐版本更新记录 / Version history
 
-从 1.5.9 起，两款插件共用一个版本号。此前各自编号。下文也保留了开发阶段的调整，实际可下载版本见末尾的历史入口。
+**1.5 系列更新对照 / Changes in 1.5.x**
 
-Both plug-ins share a version number starting with 1.5.9. Earlier versions were numbered independently. The history includes development changes. See the final section for previous downloads.
+[超级压缩完整记录 / Full single-band history](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/blob/main/README.md#sc-history) · [超级分段压缩完整记录 / Full multiband history](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/blob/main/README.md#smbc-history)
 
-[超级压缩 / Super Compression](#sc-history)　·　[超级分段压缩 / Super Multiband Compression](#smbc-history)
+| 版本 / Version | 超级压缩 / Super Compression | 超级分段压缩 / Super Multiband Compression |
+| --- | --- | --- |
+| **1.5.9** | 两款统一编号，保留 1.5.6 的音频处理。 / Shared version number. Processing matches 1.5.6. | INNER 和 EX 各有按钮。左键点击 EX 可重新选源。 / Separate INNER and EX buttons. Click EX to edit sources. |
+| **1.5.8** | — | 单击切换来源，右键选外部信号。 / Click to switch sources, right-click to edit sends. |
+| **1.5.7** | — | 来源简化为 INNER 和 EX。 / Sources grouped under INNER and EX. |
+| **1.5.6** | 仅用插件护士时可关闭宿主侧链。 / ChainScope works with the host sidechain off. | 来源和检测范围分开，侧链 EQ 两种范围都能用。 / Source and range are independent. EQ works in both ranges. |
+| **1.5.5** | 多路混合、逐路调音量，可加入宿主侧链。 / Mix sends at individual levels with the host key. | 修正侧链时序，关闭宿主侧链也能触发。 / Fixed timing and triggering with the host key off. |
+| **1.5.4** | 接入插件护士 A、B、C。 / Added ChainScope A, B and C. | 各段独立记忆多路来源和音量。 / Each band recalls its own sends and levels. |
+| **1.5.3** | 上一版安装包，阈值按模式复位。 / Previous installer. Threshold resets by mode. | 每段可单独选插件护士来源。 / Added per-band ChainScope sources. |
+| **1.5.2** | ECO 打开界面时重新测量。 / ECO restarts metering on open. | 上一版安装包，ECO 从开窗时重新测量各段。 / Previous installer. ECO restarts per-band metering on open. |
+
+“—” 表示该产品没有单独发行此版本。以下记录含开发版本。 / A dash means no separate release. The histories include development builds.
 
 <a name="sc-history"></a>
 
-### 超级压缩 / QQ Super Compression
+### 超级压缩历次更新 / Super Compression history
 
 [1.5.x](#sc-1-5) · [1.4.x](#sc-1-4) · [1.3.x](#sc-1-3) · [1.2.x](#sc-1-2) · [1.1.x](#sc-1-1) · [1.0.x](#sc-1-0) · [0.9.x](#sc-0-9) · [0.1.x](#sc-0-1)
 
 <a name="sc-1-5"></a>
 
-#### 1.5.x · 响度测量、后台曲线与安装包 / Metering, background history and installers
+#### 1.5.x · 多路侧链、响度测量与安装包 / Multiple sidechains, metering and installers
 
 ##### 1.5.9 · 2026-12-13 · Stable
 
@@ -393,8 +400,6 @@ Window changes detection duration at fixed latency. SAFE may attenuate audio aro
 - 中文：加入独立 Core/Ceiling 过采样倍率及 Limiter 相关更新；早期 Stable 提升随后撤回。
 - English: Added independent Core/Ceiling oversampling options and Limiter updates; an earlier Stable promotion was subsequently withdrawn.
 
-更早的详细变更记录保留于各版 `RELEASE_NOTES_*.md`。 / Earlier detailed records remain in the versioned `RELEASE_NOTES_*.md` files.
-
 | 版本 / Version | 中文 | English |
 | --- | --- | --- |
 | **1.2.35**<br>Windows 版 / Windows build | FULL/ECO 改为逐实例随工程保存。宿主停播、全部输入为零且尾音消退后，过采样与 Ceiling 可休眠，播放或信号恢复时唤醒。 | FULL/ECO became a per-instance session setting. Oversampling and the ceiling could sleep after silent transport stops and tail decay, then wake for playback or incoming audio. |
@@ -497,13 +502,13 @@ Window changes detection duration at fixed latency. SAFE may attenuate audio aro
 
 <a name="smbc-history"></a>
 
-### 超级分段压缩 / QQ Super Multiband Compression
+### 超级分段压缩历次更新 / Super Multiband Compression history
 
 [1.5.x](#smbc-1-5) · [1.4.x](#smbc-1-4) · [1.3.x](#smbc-1-3) · [1.2.x](#smbc-1-2) · [1.1.x](#smbc-1-1) · [1.0.x](#smbc-1-0) · [0.3.x](#smbc-0-3) · [0.2.x](#smbc-0-2) · [0.1.x](#smbc-0-1)
 
 <a name="smbc-1-5"></a>
 
-#### 1.5.x · 出厂预设与后台测量 / Factory presets and background metering
+#### 1.5.x · 逐段侧链、预设与后台测量 / Per-band sidechains, presets and background metering
 
 ##### 1.5.9 · 2026-12-13 · Stable
 
