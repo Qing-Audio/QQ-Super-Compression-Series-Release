@@ -1,5 +1,9 @@
 # 历史成品下载 / Previous release downloads
 
+## 系列安装包 / Series installers
+
+- [超级压缩 1.5.3 · 超级分段压缩 1.5.2](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/tag/sc-1.5.3_smbc-1.5.2) · 10 附件 / assets
+
 ## QQ Super Compression
 
 - [v1.5.3](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/tag/sc-v1.5.3) · 7 附件 / assets

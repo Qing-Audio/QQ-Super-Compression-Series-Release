@@ -26,6 +26,10 @@ Take a steady 100 Hz sine. One cycle lasts 10 ms. The positive and negative peak
 
 Turn **TRANSPARENT** on for more pronounced transients and stronger dynamics. Turn it off for a more cohesive sound and bus **glue**. The plug-in also offers **Clipper** and **Limiter** modes.
 
+在 **SC** 面板中，选择 INT 使用当前轨道，选择 EXT 接收宿主侧链。打开 **ChainScope Multi**，可以同时勾选插件护士的 A Send、B Return 和 C Mixboard，分别调节音量，也可以混入宿主侧链。只用插件护士时，宿主的侧链输入可以保持关闭。
+
+In the **SC** panel, choose INT for the current track or EXT for the DAW sidechain. Open **ChainScope Multi** to combine A Send, B Return and C Mixboard signals, set their levels individually and optionally include the host sidechain. With ChainScope alone, the DAW sidechain can stay off.
+
 ![超级压缩的 Compressor 模式 / QQ Super Compression in Compressor mode](https://raw.githubusercontent.com/Qing-Audio/QQ-Super-Compression-Series-Release/main/images/super-compression/overview.png)
 
 *超级压缩 1.5.0 界面，取自 1.5.3 使用手册。 / The 1.5.0 interface shown in the 1.5.3 user manual.*
@@ -35,6 +39,10 @@ Turn **TRANSPARENT** on for more pronounced transients and stronger dynamics. Tu
 **超级分段压缩是超级压缩的分段版本。** 需要按频率分别控制动态时，在宿主中加载这款独立插件。它最多支持五个频段，每段可以独立设置压缩。
 
 **QQ Super Multiband Compression is the multiband version of QQ Super Compression.** Load it as a separate plug-in to control dynamics in up to five frequency bands, each with its own compression settings.
+
+每段都可以单独选择触发信号。**INNER** 使用当前轨道，单击 **EX** 可勾选宿主侧链和插件护士发送源。再单击 **THIS BAND / FULL BAND**，选择只检测本段频率或检测整个来源。两种范围都可以用侧链 EQ 和 LISTEN。改变检测范围时，实际处理的仍是选中的频段。
+
+Each band has its own trigger. **INNER** uses the current track. Click **EX** to choose DAW and ChainScope signals. Click **THIS BAND / FULL BAND** to detect just the frequencies in the band or the entire source. Sidechain EQ and LISTEN work in either range. Processing stays within the selected band.
 
 ![超级分段压缩的三段设置 / QQ Super Multiband Compression with three active bands](https://raw.githubusercontent.com/Qing-Audio/QQ-Super-Compression-Series-Release/main/images/v1.5.0/overview-dark.png)
 
@@ -48,24 +56,30 @@ Both versions are proprietary Qing Audio software. The compiled Super Compressio
 
 ## 3. 最新版本下载与说明书 / Latest downloads and manuals
 
-**超级压缩 1.5.3 · 超级分段压缩 1.5.2**　2026-11-27（北京时间 / UTC+8） · [本版发布页 / Release](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/tag/sc-1.5.3_smbc-1.5.2)
+**超级压缩 1.5.9 · 超级分段压缩 1.5.9**　2026-12-13（北京时间 / UTC+8） · [本版发布页 / Release](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/tag/v1.5.9)
 
 | 选择 / Choose | 下载文件 / Download |
 | --- | --- |
-| Windows x64 · VST3 | [Windows 安装程序 / Windows installer (.exe)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/sc-1.5.3_smbc-1.5.2/QQ-Super-Compression-Series-SC-1.5.3-SMBC-1.5.2-Windows-x64-Setup.exe) |
-| macOS 11+ · Apple silicon & Intel · AU + VST3 | [Mac 通用安装包 / Universal Mac installer (.pkg)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/sc-1.5.3_smbc-1.5.2/QQ-Super-Compression-Series-SC-1.5.3-SMBC-1.5.2-macOS-Universal-Setup.pkg) |
-| 超级压缩 1.5.3 / Super Compression | [中文使用手册 (PDF)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/sc-1.5.3_smbc-1.5.2/QQ-Super-Compression-1.5.3-Chinese-User-Manual.pdf) · [English User Manual (PDF)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/sc-1.5.3_smbc-1.5.2/QQ-Super-Compression-1.5.3-English-User-Manual.pdf) |
-| 超级压缩 1.5.3 / Super Compression | [中文安装说明 (TXT)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/sc-1.5.3_smbc-1.5.2/QQ-Super-Compression-1.5.3-Chinese-Installation-Guide.txt) · [English Installation Guide (TXT)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/sc-1.5.3_smbc-1.5.2/QQ-Super-Compression-1.5.3-English-Installation-Guide.txt) |
-| 超级分段压缩 1.5.2 / Super Multiband Compression | [中文使用手册 (PDF)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/sc-1.5.3_smbc-1.5.2/QQ-Super-Multiband-Compression-1.5.2-Chinese-User-Manual.pdf) · [English User Manual (PDF)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/sc-1.5.3_smbc-1.5.2/QQ-Super-Multiband-Compression-1.5.2-English-User-Manual.pdf) |
-| 超级分段压缩 1.5.2 / Super Multiband Compression | [中文安装说明 (TXT)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/sc-1.5.3_smbc-1.5.2/QQ-Super-Multiband-Compression-1.5.2-Chinese-Installation-Guide.txt) · [English Installation Guide (TXT)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/sc-1.5.3_smbc-1.5.2/QQ-Super-Multiband-Compression-1.5.2-English-Installation-Guide.txt) |
+| Windows x64 · VST3 | [Windows 安装程序 / Windows installer (.exe)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-Series-1.5.9-Windows-x64-Setup.exe) |
+| macOS 11+ · Apple silicon & Intel · AU + VST3 | [Mac 通用安装包 / Universal Mac installer (.pkg)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-Series-1.5.9-macOS-Universal-Setup.pkg) |
+| 超级压缩 1.5.9 / Super Compression | [中文使用手册 (PDF)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-1.5.9-Chinese-User-Manual.pdf) · [English User Manual (PDF)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-1.5.9-English-User-Manual.pdf) |
+| 超级压缩 1.5.9 / Super Compression | [中文安装说明 (TXT)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-1.5.9-Chinese-Installation-Guide.txt) · [English Installation Guide (TXT)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Compression-1.5.9-English-Installation-Guide.txt) |
+| 超级分段压缩 1.5.9 / Super Multiband Compression | [中文使用手册 (PDF)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Multiband-Compression-1.5.9-Chinese-User-Manual.pdf) · [English User Manual (PDF)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Multiband-Compression-1.5.9-English-User-Manual.pdf) |
+| 超级分段压缩 1.5.9 / Super Multiband Compression | [中文安装说明 (TXT)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Multiband-Compression-1.5.9-Chinese-Installation-Guide.txt) · [English Installation Guide (TXT)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.9/QQ-Super-Multiband-Compression-1.5.9-English-Installation-Guide.txt) |
 
-安装前请保存工程并退出音频宿主。在 Windows 的组件选择页或 Mac 的“自定义安装”中勾选一款或两款插件。安装器会更新所选产品在标准位置的旧版，保留工程与用户预设。Mac 安装包未经 Apple 公证，遇到系统提示请参阅上表安装说明。GitHub 列出的 *Source code* ZIP / TAR.GZ 是公开下载仓库的页面文件。安装插件请选择上表的 EXE 或 PKG。
+两款插件均为闭源软件。使用插件护士多路侧链时，建议将 QQ ChainScope 更新到 1.8.39 或更高版本。安装前请保存工程并退出音频宿主。在 Windows 的组件选择页或 Mac 的“自定义安装”中勾选一款或两款插件。安装器会更新所选产品在标准位置的旧版，保留工程与用户预设。遇到系统提示请参阅上表安装说明。GitHub 列出的 *Source code* ZIP / TAR.GZ 是公开下载仓库的页面文件。安装插件请选择上表的 EXE 或 PKG。
 
-Save your session and close your audio host. Choose either or both plug-ins on the Windows component screen or under **Customize** on Mac. The installer upgrades the selected products in their standard locations and preserves sessions and user presets. The Mac package is not notarized by Apple. See the installation guide if macOS shows a security prompt. GitHub’s *Source code* ZIP and TAR.GZ contain the files for this download site. Use the EXE or PKG above to install the plug-ins.
+Both plug-ins are closed source. For multi-source sidechains, use QQ ChainScope 1.8.39 or later. Save your session and close your audio host. Choose either or both plug-ins on the Windows component screen or under **Customize** on Mac. The installer upgrades the selected products in their standard locations and preserves sessions and user presets. See the installation guide if macOS shows a security prompt. GitHub’s *Source code* ZIP and TAR.GZ contain the files for this download site. Use the EXE or PKG above to install the plug-ins.
+
+**1.5.9 验证情况**　Windows 版已完成本机加载和侧链测试。Apple 芯片上已验证两款 VST3 的构建和两款 AU 的加载。Intel 版已交叉编译并核对架构和签名，尚未在 Intel 宿主中运行。两平台均已检查单选和双选安装。Mac 安装包未经 Apple 公证。
+
+**1.5.9 verification**　Both Windows plug-ins passed local loading and sidechain tests. On Apple silicon, both VST3 builds passed their checks and both Audio Units passed auval. Intel binaries were cross-compiled and checked for architecture and code signatures. They have yet to be run in an Intel host. The installers were checked with either or both products selected. The Mac installer is not notarized by Apple.
 
 ## 4. 逐版本更新记录 / Version history
 
-两款插件独立编号，各自从新到旧排列。试验、撤回和正式发布的版本按当时状态列示。 / Each plug-in has its own version numbers. The histories run newest first and identify experiments, withdrawals and public releases where documented.
+从 1.5.9 起，两款插件共用一个版本号。此前各自编号。下文也保留了开发阶段的调整，实际可下载版本见末尾的历史入口。
+
+Both plug-ins share a version number starting with 1.5.9. Earlier versions were numbered independently. The history includes development changes. See the final section for previous downloads.
 
 [超级压缩 / Super Compression](#sc-history)　·　[超级分段压缩 / Super Multiband Compression](#smbc-history)
 
@@ -78,6 +92,30 @@ Save your session and close your audio host. Choose either or both plug-ins on t
 <a name="sc-1-5"></a>
 
 #### 1.5.x · 响度测量、后台曲线与安装包 / Metering, background history and installers
+
+##### 1.5.9 · 2026-12-13 · Stable
+
+- 系列版本号统一为 1.5.9。单段沿用 1.5.6 的 Multi 侧链与音频处理，单段没有单独发行的 1.5.7 或 1.5.8。
+- Both plug-ins now use series version 1.5.9. Single-band processing and Multi routing match 1.5.6.
+
+##### 1.5.6 · 2026-12-12
+
+- 配合插件护士 1.8.39，Multi 会按当前处理延迟与发送端对齐。只使用插件护士时可以关闭宿主外部侧链，播放时仍可查看侧链波形并触发压缩。
+- With ChainScope 1.8.39, Multi synchronizes the senders with the compressor’s reported latency. The sidechain waveform and compression remain active during playback with the DAW sidechain bus disabled.
+
+##### 1.5.5 · 2026-12-12
+
+- SC → ChainScope Multi Sources 中可同时勾选多个插件护士发送源，逐路调节音量。勾选 DAW Sidechain 可叠加宿主侧链。旧工程原有的单路设置保持原音量，默认不叠加宿主信号。
+- In SC → ChainScope Multi Sources, select multiple ChainScope sends and adjust their levels independently. Enable DAW Sidechain to include the host key. Existing single-source projects retain their original level without adding the host key.
+- 上下拖动音量，按住 Shift 微调，Alt / Option 单击恢复 0 dB，双击可输入 −∞ 至 +24 dB。
+- Drag vertically to adjust a level, hold Shift for fine control, Alt / Option-click to reset to 0 dB, or double-click to enter a value from −∞ to +24 dB.
+
+##### 1.5.4 · 2026-12-12
+
+- 在 SC 面板的 ChainScope 菜单中，选择已开启 Multi 的 A Send、B Return 或 C Mixboard。Key Gain、HPF 和试听沿用原侧链路径。INT 和 EXT 仍可切回内部信号或宿主侧链。
+- In the SC panel, choose a Multi-enabled A Send, B Return or C Mixboard from ChainScope. Key Gain, HPF and Listen apply to that signal. INT and EXT still select the internal and host keys.
+- 使用 ChainScope 侧链时，插件向宿主报告额外一个缓冲块的延迟。工程按发送源 ID 恢复路由，失联时侧链静音。
+- ChainScope routing adds one prepared block of reported latency. The project recalls each source by ID and the key falls silent if that source is unavailable.
 
 ##### 1.5.3 · 2026-11-27 · Stable
 
@@ -466,6 +504,45 @@ Window changes detection duration at fixed latency. SAFE may attenuate audio aro
 <a name="smbc-1-5"></a>
 
 #### 1.5.x · 出厂预设与后台测量 / Factory presets and background metering
+
+##### 1.5.9 · 2026-12-13 · Stable
+
+- 恢复独立的 INNER 和 EX 按钮。单击 EX 直接打开外部侧链列表，选中 EX 后再次单击也可修改选路。This Band / Full Band 仍为单击切换。
+- INNER and EX are separate buttons again. Click EX to open the external input list or edit your current selection. Click This Band / Full Band to switch the frequency range.
+
+##### 1.5.8 · 2026-12-13
+
+- 左键单击来源按钮切换 INNER / EX，单击旁边的范围按钮切换 This Band / Full Band。两者都直接切换。右键单击 EX 可勾选 DAW 侧链和插件护士发送源，调整每路音量。
+- Click the source button to switch between INNER and EX. Click the adjacent button to switch between This Band and Full Band. Right-click EX to select DAW and ChainScope inputs and adjust send levels.
+
+##### 1.5.7 · 2026-12-13
+
+- 侧链来源改为 INNER 和 EX。INNER 使用当前轨道。单击 EX 即可勾选 DAW 侧链、插件护士发送源，或同时使用两者。各频段独立保存勾选和音量，切换时保留 Full Band / This Band 和侧链 EQ。
+- Click INNER to use the current track. Click EX to select the DAW sidechain, ChainScope sends or a mix of both. Each band remembers its selections and levels. Switching between INNER and EX keeps the current frequency range and sidechain EQ.
+
+##### 1.5.6 · 2026-12-12
+
+- 每段的侧链来源和频段范围可分别选择。This Track 使用当前轨道，DAW Input 使用宿主侧链，ChainScope 使用插件护士。选好来源后，单击 Full Band 或 This Band 切换全频和当前段。两种范围都可以使用侧链 EQ，Listen 监听送入检测器的信号。切换来源会保留 Multi 勾选和各路音量。
+- Choose This Track, DAW Input or ChainScope independently for each band. Click Full Band / This Band to use the entire source or just the frequencies covered by the current band. Sidechain EQ works in both settings. Listen monitors the detector signal. Switching sources preserves selections and gains in Multi.
+
+##### 1.5.5 · 2026-12-12
+
+- 配合插件护士 1.8.39，Multi 会按当前处理延迟与发送端对齐。只使用插件护士时可以关闭宿主外部侧链，播放时仍可查看侧链波形并触发压缩。
+- With ChainScope 1.8.39, Multi synchronizes the senders with the compressor’s reported latency. The sidechain waveform and compression remain active during playback with the DAW sidechain bus disabled.
+
+##### 1.5.4 · 2026-12-12
+
+- 在 SC EQ 中选择频段，点击 MULTI 即可同时勾选多个插件护士发送源。各频段分别保存选源和每路音量。勾选 DAW Sidechain 可叠加宿主侧链。旧工程原有的单路设置保持原音量，默认不叠加宿主信号。
+- Choose a band in SC EQ and click MULTI to mix multiple ChainScope sends. Each band recalls its own selection and levels. Enable DAW Sidechain to include the host key. Existing single-source projects retain their original level without adding the host key.
+- 上下拖动音量，按住 Shift 微调，Alt / Option 单击恢复 0 dB，双击可输入 −∞ 至 +24 dB。
+- Drag vertically to adjust a level, hold Shift for fine control, Alt / Option-click to reset to 0 dB, or double-click to enter a value from −∞ to +24 dB.
+
+##### 1.5.3 · 2026-12-12
+
+- SC EQ 的来源菜单加入插件护士 A Send、B Return、C Mixboard。开启 Multi 后，每段可独立选源、调节侧链 EQ 和试听，也可继续使用宿主侧链。
+- Each band's SC EQ source menu can select a Multi-enabled ChainScope A Send, B Return or C Mixboard independently. The band's EQ and Listen controls apply to its selected source. Host sidechains remain available.
+- 使用 ChainScope 侧链时，插件向宿主报告额外一个缓冲块的延迟。工程按发送源 ID 恢复路由，失联时侧链静音。
+- ChainScope routing adds one prepared block of reported latency. The project recalls each source by ID and the key falls silent if that source is unavailable.
 
 ##### 1.5.2 · 2026-11-27 · Stable
 
