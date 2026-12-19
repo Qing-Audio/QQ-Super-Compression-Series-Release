@@ -1,14 +1,14 @@
 # QQ Super Compression Series · 许可原文 / License notices
 
-## QQ Super Compression 1.5.9
+## QQ Super Compression 1.5.12
 
 Copyright Qing Audio. All rights reserved.
 
-QQ Super Compression 1.5.9 is distributed as proprietary binary software. Qing Audio publishes the compiled plug-ins and manuals for users to download and install. Commercial use requires separate authorization from Qing Audio. No source-code rights are granted with this release. Third-party components remain subject to their own licenses. Earlier versions distributed under other terms remain subject to those terms.
+QQ Super Compression 1.5.12 is distributed as proprietary binary software. Qing Audio publishes the compiled plug-ins and manuals for users to download and install. Commercial use requires separate authorization from Qing Audio. No source-code rights are granted with this release. Third-party components remain subject to their own licenses. Earlier versions distributed under other terms remain subject to those terms.
 
-QQ Super Compression 1.5.9 采用闭源方式分发。Qing Audio 提供编译好的插件和说明书，供用户下载、安装。商业使用须另行取得Qing Audio 授权。本版本不授予源码使用权。第三方组件适用各自的许可。已按其他条款分发的旧版本继续适用原条款。
+QQ Super Compression 1.5.12 采用闭源方式分发。Qing Audio 提供编译好的插件和说明书，供用户下载、安装。商业使用须另行取得Qing Audio 授权。本版本不授予源码使用权。第三方组件适用各自的许可。已按其他条款分发的旧版本继续适用原条款。
 
-## QQ Super Multiband Compression 1.5.9
+## QQ Super Multiband Compression 1.5.12
 
 Qing Audio — Proprietary / 专有软件
 Copyright (c) 2026 Qing Audio. All rights reserved. 保留所有权利。
