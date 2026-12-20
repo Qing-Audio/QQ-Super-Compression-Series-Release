@@ -60,20 +60,20 @@ Both plug-ins are proprietary Qing Audio software. The compiled Super Compressio
 
 ## 3. 最新版本下载与说明书 / Latest downloads and manuals
 
-**1.5.12 · 2026-12-19** · [正式发布页 / Release](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/tag/v1.5.12)
+**1.5.13 · 2026-12-21** · [正式发布页 / Release](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/tag/v1.5.13)
 
 按系统下载一个安装包。安装时可勾选一款或两款插件。 / Download one installer for your system and select either or both plug-ins.
 
 | 平台或产品 / Platform or plug-in | 下载 / Downloads |
 | --- | --- |
-| Windows x64 · VST3 | [Windows 安装程序 / Installer (.exe)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.12/QQ-Super-Compression-Series-1.5.12-Windows-x64-Setup.exe) |
-| macOS 11+ · Apple silicon & Intel · AU + VST3 | [Mac 通用安装包 / Universal installer (.pkg)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.12/QQ-Super-Compression-Series-1.5.12-macOS-Universal-Setup.pkg) |
-| 超级压缩 / Super Compression | [中文手册](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.12/QQ-Super-Compression-1.5.12-Chinese-User-Manual.pdf) · [English manual](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.12/QQ-Super-Compression-1.5.12-English-User-Manual.pdf) · [中文安装说明](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.12/QQ-Super-Compression-1.5.12-Chinese-Installation-Guide.txt) · [English installation guide](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.12/QQ-Super-Compression-1.5.12-English-Installation-Guide.txt) |
-| 超级分段压缩 / Super Multiband Compression | [中文手册](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.12/QQ-Super-Multiband-Compression-1.5.12-Chinese-User-Manual.pdf) · [English manual](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.12/QQ-Super-Multiband-Compression-1.5.12-English-User-Manual.pdf) · [中文安装说明](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.12/QQ-Super-Multiband-Compression-1.5.12-Chinese-Installation-Guide.txt) · [English installation guide](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.12/QQ-Super-Multiband-Compression-1.5.12-English-Installation-Guide.txt) |
+| Windows x64 · VST3 | [Windows 安装程序 / Installer (.exe)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.13/QQ-Super-Compression-Series-1.5.13-Windows-x64-Setup.exe) |
+| macOS 11+ · Apple silicon & Intel · AU + VST3 | [Mac 通用安装包 / Universal installer (.pkg)](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.13/QQ-Super-Compression-Series-1.5.13-macOS-Universal-Setup.pkg) |
+| 超级压缩 / Super Compression | [中文手册](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.13/QQ-Super-Compression-1.5.13-Chinese-User-Manual.pdf) · [English manual](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.13/QQ-Super-Compression-1.5.13-English-User-Manual.pdf) · [中文安装说明](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.13/QQ-Super-Compression-1.5.13-Chinese-Installation-Guide.txt) · [English installation guide](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.13/QQ-Super-Compression-1.5.13-English-Installation-Guide.txt) |
+| 超级分段压缩 / Super Multiband Compression | [中文手册](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.13/QQ-Super-Multiband-Compression-1.5.13-Chinese-User-Manual.pdf) · [English manual](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.13/QQ-Super-Multiband-Compression-1.5.13-English-User-Manual.pdf) · [中文安装说明](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.13/QQ-Super-Multiband-Compression-1.5.13-Chinese-Installation-Guide.txt) · [English installation guide](https://github.com/Qing-Audio/QQ-Super-Compression-Series-Release/releases/download/v1.5.13/QQ-Super-Multiband-Compression-1.5.13-English-Installation-Guide.txt) |
 
-保存工程并退出宿主。安装程序会更新所选插件，保留工程和用户预设。多路侧链建议配合 QQ ChainScope 1.8.39 或以上版本。Windows 已核对已安装插件与安装包内文件，Apple 芯片上已验证 VST3 构建和 AU 加载。Intel 版已交叉编译并核对架构与签名，尚未在 Intel 宿主实测。Mac 安装包未经 Apple 公证。
+保存工程并退出宿主。安装程序会更新所选插件，保留工程和用户预设。多路侧链建议配合 QQ ChainScope 1.8.39 或以上版本。Windows 已核对插件二进制文件。两款插件均在 Apple 芯片上完成 VST3 构建和 AU 加载验证。Intel 组件已交叉编译并检查架构和签名，本次交付包未在 Intel 宿主中实测。Mac 插件采用临时签名，安装包未经 Apple 公证。
 
-Save your session and quit the host. Setup updates the selected plug-ins and preserves sessions and presets. For multiple sends, use QQ ChainScope 1.8.39 or later. The Windows plug-in files match the verified local installation. VST3 builds and AU loading were verified on Apple silicon. Intel builds passed architecture and signature checks but have yet to run in an Intel host. The Mac installer is not notarized.
+Save your session and quit the host. Setup updates the selected plug-ins and preserves sessions and presets. For multiple sends, use QQ ChainScope 1.8.39 or later. Windows plug-in binaries match the verified installation. Both VST3 builds and AU loading were checked on Apple silicon. The cross-compiled Intel components passed architecture and signature checks. The packaged builds have not been tested in an Intel host. Mac plug-ins are ad hoc signed. The installer is not notarized.
 
 ## 4. 逐版本更新记录 / Version history
 
@@ -83,6 +83,7 @@ Save your session and quit the host. Setup updates the selected plug-ins and pre
 
 | 版本 / Version | 超级压缩 / Super Compression | 超级分段压缩 / Super Multiband Compression |
 | --- | --- | --- |
+| **1.5.13** | 单段 VST3 可授权读取 Display，隐藏窗口后可选保留一份曲线。 / Optional Display access and a temporary snapshot for a hidden editor. | 同步系列版本及手册。 / Updated version and manuals. |
 | **1.5.12** | 按时间、拍或小节查已有曲线和响度读数。 / Query retained curves and loudness readings by time, beat or bar. | 同步系列版本和双语手册。 / Updated version and manuals. |
 | **1.5.11** | 调整 AGENT 的位置和空闲行为。 / Moved AGENT and removed periodic idle work. | 同步版本。 / Version alignment. |
 | **1.5.10** | 新增单个窗口的只读共享。 / Optional read-only access for one window. | 同步版本。 / Version alignment. |
@@ -106,6 +107,13 @@ Save your session and quit the host. Setup updates the selected plug-ins and pre
 <a name="sc-1-5"></a>
 
 #### 1.5.x · 多路侧链、响度测量与安装包 / Multiple sidechains, metering and installers
+
+##### 1.5.13 · 2026-12-20 · Stable
+
+- 兼容的宿主可在获得授权后，通过单段版 VST3 读取当前实例的 Display。读数区分播放实测、停播冻结和调参后的重算曲线。改进了同时打开多个实例时的首次识别。
+- 单击 **AGENT** 开启共享，隐藏窗口时暂停读取。若要在隐藏后继续查看，请先关闭共享，再按住 **Shift** 单击 **AGENT**。编号带 **+** 时，只要宿主保留同一窗口，最后一份完整曲线就能保留最多 120 秒。隐藏期间没有实时电平或响度。单击亮起的编号关闭共享，或由宿主销毁窗口，授权随即失效。
+- With permission, compatible hosts can read the single-band VST3 Display for that instance. Playback measurements, frozen history and recalculated curves are identified separately. Instances are easier to discover when several open at once.
+- Click **AGENT** to share while the window is visible. To keep a graph when the window is hidden, turn sharing off and Shift-click **AGENT**. A **+** after the ID means the last complete graph remains available for up to 120 seconds if the host keeps the same editor alive. Live meters and loudness are unavailable while hidden. Clicking the lit ID or destroying the editor ends access immediately.
 
 ##### 1.5.12 · 2026-12-19 · Stable
 
@@ -533,6 +541,11 @@ Window changes detection duration at fixed latency. SAFE may attenuate audio aro
 <a name="smbc-1-5"></a>
 
 #### 1.5.x · 逐段侧链、预设与后台测量 / Per-band sidechains, presets and background metering
+
+##### 1.5.13 · 2026-12-20 · Stable
+
+- 同步系列版本、安装包和双语手册。分频、压缩和侧链操作保持不变。此次 Display 读取功能仅适用于单段版。
+- Updated the series version, installers and manuals. Crossovers, compression and sidechains work as before. The new Display access applies only to the single-band plug-in.
 
 ##### 1.5.12 · 2026-12-19 · Stable
 
